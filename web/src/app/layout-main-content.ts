@@ -19,14 +19,7 @@ export function resolveAppMainContentPathname(
 }
 
 export function getAppMainContentLayout(pathname: string): AppMainContentLayout {
-  if (pathname === '/') {
-    return {
-      mainClassName: LANDING_MAIN_CLASS_NAME,
-      contentClassName: '',
-    }
-  }
-
-  if (pathname === '/search') {
+  if (pathname === '/' || pathname === '/skills' || pathname === '/search') {
     return {
       mainClassName: CENTERED_MAIN_CLASS_NAME,
       contentClassName: CENTERED_SEARCH_CONTENT_CLASS_NAME,
