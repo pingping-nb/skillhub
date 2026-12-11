@@ -18,8 +18,8 @@ DEV_SERVER_CMD := ./scripts/run-dev-app.sh
 DEV_SERVER_SCANNER_ENV := SKILLHUB_SECURITY_SCANNER_ENABLED=true SKILLHUB_SECURITY_SCANNER_URL=$(DEV_SCANNER_URL) SKILLHUB_SECURITY_SCANNER_MODE=upload
 # Extra environment for the Vite dev server. `make` turns variables sourced from
 # the shell into make variables, which are NOT exported to child processes, so
-# they must be passed explicitly here. VITE_ALLOWED_HOSTS is required whenever
-# the dev server is reached through a hostname other than localhost.
+# they must be passed explicitly here. The public SkillHub hostname is allowed
+# by default; VITE_ALLOWED_HOSTS adds other hostnames when needed.
 DEV_WEB_ENV := VITE_ALLOWED_HOSTS=$(VITE_ALLOWED_HOSTS) SKILLHUB_CLI_NPM_REGISTRY=$(SKILLHUB_CLI_NPM_REGISTRY)
 BACKEND_TEST_JAVA_OPTIONS ?= -XX:+EnableDynamicAgentLoading
 PARALLEL_BASE_REF ?= origin/main
