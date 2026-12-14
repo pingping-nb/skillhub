@@ -75,7 +75,7 @@ export function SearchBar({ defaultValue = '', value, placeholder, isSearching =
           </button>
         ) : null}
       </div>
-      <Button type="submit" size="default" className="px-5 min-w-24 rounded-md" disabled={isSearching}>
+      <Button type="submit" size="default" className="px-3 sm:px-5 min-w-16 sm:min-w-24 rounded-md" disabled={isSearching}>
         {isSearching ? <Loader2 className="h-4 w-4 animate-spin" /> : t('searchBar.button')}
       </Button>
     </form>

@@ -82,13 +82,13 @@ export function LoginPage() {
           <div className="inline-flex w-16 h-16 rounded-2xl bg-gradient-to-br from-primary to-primary/70 items-center justify-center shadow-glow mb-4">
             <span className="text-primary-foreground font-bold text-2xl">S</span>
           </div>
-          <h1 className="text-4xl font-bold font-heading text-foreground">{t('login.title')}</h1>
+          <h1 className="text-3xl sm:text-4xl font-bold font-heading text-foreground">{t('login.title')}</h1>
           <p className="text-muted-foreground text-lg">
             {t('login.subtitle')}
           </p>
         </div>
 
-        <div className="glass-strong p-8 rounded-2xl">
+        <div className="glass-strong p-5 sm:p-8 rounded-2xl">
           <div className="space-y-6">
             {disabledMessage ? (
               <div className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
@@ -111,7 +111,7 @@ export function LoginPage() {
                       providerChosenRef.current = true
                       setSelectedProvider(event.target.value)
                     }}
-                    className="w-full rounded-md border border-input bg-background px-3 py-2 text-sm"
+                    className="w-full rounded-md border border-input bg-background px-3 py-2 text-base sm:text-sm"
                   >
                     <option value="local">{t('login.providerLocal')}</option>
                     {directProviders.map((provider) => (

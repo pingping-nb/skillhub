@@ -205,9 +205,9 @@ function ReviewDetailScreen({
     <div className="max-w-6xl mx-auto flex flex-col lg:flex-row gap-8 animate-fade-up">
       {/* Main Content */}
       <div className="flex-1 min-w-0 space-y-8">
-        <div className="flex items-center justify-between">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-4xl font-bold font-heading mb-2">{t('review.detail')}</h1>
+          <h1 className="text-2xl sm:text-4xl font-bold font-heading mb-2">{t('review.detail')}</h1>
           <p className="text-muted-foreground">{t('review.id')}: {review.id}</p>
         </div>
         <Button variant="outline" onClick={() => navigate({ to: backTo })}>
@@ -215,8 +215,8 @@ function ReviewDetailScreen({
         </Button>
       </div>
 
-      <Card className="p-8 space-y-6">
-        <div className="grid grid-cols-2 gap-6">
+      <Card className="p-4 sm:p-8 space-y-6">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6">
           <div className="space-y-1">
             <Label className="text-xs text-muted-foreground uppercase tracking-wider">{t('review.namespace')}</Label>
             <p className="font-semibold font-mono">

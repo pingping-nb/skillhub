@@ -72,8 +72,24 @@ export function Layout() {
       return
     }
     previousPathnameRef.current = pathname
+    setMobileMenuOpen(false)
     dismissOpenOverlays()
   }, [pathname])
+
+  useEffect(() => {
+    if (!mobileMenuOpen) {
+      return
+    }
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setMobileMenuOpen(false)
+      }
+    }
+    document.addEventListener('keydown', handleKeyDown)
+    return () => {
+      document.removeEventListener('keydown', handleKeyDown)
+    }
+  }, [mobileMenuOpen])
 
   const navItems: Array<{
     label: string
@@ -113,9 +129,9 @@ export function Layout() {
 
       {/* Header */}
       <header className={getAppHeaderClassName(isHeaderElevated)} style={{ borderColor: 'hsl(var(--border))' }}>
-        <Link to="/" className="flex items-center gap-2 text-xl font-semibold tracking-tight flex-shrink-0" style={{ color: 'hsl(var(--foreground))' }}>
-          <BrandMark className="h-7 w-7 rounded-lg bg-background ring-1 ring-border/70" alt={BRAND_NAME} />
-          {BRAND_NAME}
+        <Link to="/" className="flex items-center gap-2 text-base sm:text-xl font-semibold tracking-tight min-w-0" style={{ color: 'hsl(var(--foreground))' }}>
+          <BrandMark className="h-7 w-7 flex-shrink-0 rounded-lg bg-background ring-1 ring-border/70" alt={BRAND_NAME} />
+          <span className="truncate">{BRAND_NAME}</span>
         </Link>
 
         {/* Desktop nav — lg+ only */}
@@ -170,26 +186,33 @@ export function Layout() {
 
       {/* Mobile nav dropdown */}
       {mobileMenuOpen ? (
-        <div className="lg:hidden sticky top-[52px] z-40 border-b border-border bg-background/95 backdrop-blur-xl">
-          <nav className="flex flex-col px-4 py-3 gap-1">
-            {navItems.map((item) => {
-              if (item.auth && !user) return null
-              const active = isActive(item.to, item.exact)
-              return (
-                <Link
-                  key={item.to}
-                  to={item.to}
-                  className={`px-4 py-2.5 rounded-lg text-sm font-medium transition-colors ${
-                    active ? 'bg-accent text-foreground' : 'text-muted-foreground hover:bg-accent hover:text-foreground'
-                  }`}
-                  onClick={() => setMobileMenuOpen(false)}
-                >
-                  {item.label}
-                </Link>
-              )
-            })}
-          </nav>
-        </div>
+        <>
+          <div
+            className="fixed inset-0 top-[52px] z-30 bg-black/20 lg:hidden"
+            aria-hidden="true"
+            onClick={() => setMobileMenuOpen(false)}
+          />
+          <div className="lg:hidden sticky top-[52px] z-40 border-b border-border bg-background/95 backdrop-blur-xl">
+            <nav className="flex flex-col px-4 py-3 gap-1">
+              {navItems.map((item) => {
+                if (item.auth && !user) return null
+                const active = isActive(item.to, item.exact)
+                return (
+                  <Link
+                    key={item.to}
+                    to={item.to}
+                    className={`min-h-[44px] flex items-center px-4 py-2.5 rounded-lg text-sm font-medium transition-colors ${
+                      active ? 'bg-accent text-foreground' : 'text-muted-foreground hover:bg-accent hover:text-foreground'
+                    }`}
+                    onClick={() => setMobileMenuOpen(false)}
+                  >
+                    {item.label}
+                  </Link>
+                )
+              })}
+            </nav>
+          </div>
+        </>
       ) : null}
 
       {/* Main content */}

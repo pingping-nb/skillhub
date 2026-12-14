@@ -77,9 +77,9 @@ export function FilePreviewDialog({
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       {/* Hide the default close button; override base width to fill most of the viewport */}
-      <DialogContent className="w-[min(calc(100vw-2rem),72rem)] max-h-[90vh] p-0 gap-0 flex flex-col [&>button]:hidden">
+      <DialogContent className="w-[min(calc(100vw-1rem),72rem)] max-h-[90dvh] p-0 gap-0 flex flex-col [&>button]:hidden">
         {/* Header: file name, type badge, and action buttons (including close) */}
-        <div className="flex items-center justify-between px-5 py-3 border-b border-border/40 bg-muted/30 flex-shrink-0">
+        <div className="flex items-center justify-between px-3 sm:px-5 py-3 border-b border-border/40 bg-muted/30 flex-shrink-0">
           <div className="flex items-center gap-3 min-w-0 flex-1">
             <span className="font-mono text-sm font-medium text-foreground truncate">{node.name}</span>
             <span className="px-2 py-0.5 text-xs rounded border border-border/60 bg-background/60 text-muted-foreground flex-shrink-0">
@@ -123,7 +123,7 @@ export function FilePreviewDialog({
         </div>
 
         {/* Content area: loading, error, non-previewable, or actual content */}
-        <div className="overflow-auto p-6 bg-card flex-1 min-h-0">
+        <div className="overflow-auto p-3.5 sm:p-6 bg-card flex-1 min-h-0">
           {isLoading ? (
             <div className="flex items-center justify-center py-12">
               <div className="h-8 w-8 animate-spin rounded-full border-4 border-primary border-t-transparent" />
@@ -156,8 +156,8 @@ export function FilePreviewDialog({
         </div>
 
         {/* Footer: shows the full file path */}
-        <div className="px-5 py-2 border-t border-border/40 bg-muted/20 flex-shrink-0">
-          <span className="text-xs text-muted-foreground font-mono">{node.path}</span>
+        <div className="px-3 sm:px-5 py-2 border-t border-border/40 bg-muted/20 flex-shrink-0">
+          <span className="block truncate text-xs text-muted-foreground font-mono">{node.path}</span>
         </div>
       </DialogContent>
     </Dialog>

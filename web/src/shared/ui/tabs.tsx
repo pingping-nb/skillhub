@@ -45,7 +45,7 @@ export function TabsList({ children, className }: TabsListProps) {
     <div
       role="tablist"
       className={cn(
-        'inline-flex items-center gap-6 border-b text-sm',
+        'inline-flex max-w-full items-center gap-4 overflow-x-auto border-b text-sm sm:gap-6',
         className
       )}
       style={{ borderColor: 'hsl(var(--border))' }}

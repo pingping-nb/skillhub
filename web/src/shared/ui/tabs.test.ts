@@ -50,6 +50,8 @@ describe('Tabs components', () => {
     )
 
     expect(html).toContain('role="tablist"')
+    expect(html).toContain('overflow-x-auto')
+    expect(html).toContain('max-w-full')
     expect(html).toContain('role="tab"')
     expect(html).toContain('aria-selected="true"')
     expect(html).toContain('aria-selected="false"')

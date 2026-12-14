@@ -248,12 +248,13 @@ export function SkillVersionComparePage() {
               ) : file.truncated ? (
                 <div className="text-sm text-muted-foreground">{t('skillCompare.truncatedFile')}</div>
               ) : (
-                <div className="overflow-hidden rounded-md border border-border/40 font-mono text-sm">
+                <div className="overflow-x-auto rounded-md border border-border/40 font-mono text-xs sm:text-sm">
+                  <div className="min-w-max">
                   {file.hunks.flatMap((hunk) => hunk.lines).map((line, index) => (
                     <div
                       key={`${file.path}-${index}`}
                       className={[
-                        'grid grid-cols-[56px_56px_1fr] gap-0',
+                        'grid grid-cols-[40px_40px_1fr] sm:grid-cols-[56px_56px_1fr] gap-0',
                         line.type === 'ADD' ? 'bg-emerald-50 dark:bg-emerald-950/30' : '',
                         line.type === 'DELETE' ? 'bg-rose-50 dark:bg-rose-950/30' : '',
                       ].join(' ')}
@@ -266,7 +267,7 @@ export function SkillVersionComparePage() {
                       </span>
                       <span
                         className={[
-                          'whitespace-pre overflow-x-auto px-3 py-0.5',
+                          'whitespace-pre px-3 py-0.5',
                           line.type === 'ADD' ? 'text-emerald-700 dark:text-emerald-400' : '',
                           line.type === 'DELETE' ? 'text-rose-700 dark:text-rose-400' : '',
                           line.type === 'CONTEXT' ? 'text-foreground' : '',
@@ -277,6 +278,7 @@ export function SkillVersionComparePage() {
                       </span>
                     </div>
                   ))}
+                  </div>
                 </div>
               )}
             </section>

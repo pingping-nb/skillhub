@@ -25,13 +25,13 @@ export function NotificationBell() {
   // Close dropdown when clicking outside
   useEffect(() => {
     if (!open) return
-    function handleClick(e: MouseEvent) {
+    function handleClick(e: PointerEvent) {
       if (containerRef.current && !containerRef.current.contains(e.target as Node)) {
         setOpen(false)
       }
     }
-    document.addEventListener('mousedown', handleClick)
-    return () => document.removeEventListener('mousedown', handleClick)
+    document.addEventListener('pointerdown', handleClick)
+    return () => document.removeEventListener('pointerdown', handleClick)
   }, [open])
 
   const badgeLabel = unreadCount > 99 ? '99+' : String(unreadCount)

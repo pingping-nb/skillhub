@@ -383,7 +383,7 @@ export function MySkillsPage() {
                     className={`p-5 group animate-fade-up delay-${Math.min(idx + 1, 6)} ${filter === 'HIDDEN' ? '' : 'cursor-pointer'}`}
                     onClick={filter === 'HIDDEN' ? undefined : () => handleSkillClick(skill.namespace, skill.slug)}
                   >
-                    <div className="flex items-start justify-between">
+                    <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
                       <div className="flex-1">
                         <h3 className="font-semibold font-heading text-lg mb-1 group-hover:text-primary transition-colors">
                           {skill.displayName}
@@ -424,7 +424,7 @@ export function MySkillsPage() {
                           ) : null}
                         </div>
                       </div>
-                      <div className="flex items-center gap-2 pl-4">
+                      <div className="flex flex-wrap items-center gap-2 sm:pl-4 sm:flex-shrink-0">
                         {canRestoreHidden ? (
                           <Button
                             size="sm"
@@ -512,7 +512,7 @@ export function MySkillsPage() {
                           </Button>
                         ) : null}
                         {filter === 'HIDDEN' ? null : (
-                          <svg className="w-5 h-5 text-muted-foreground group-hover:text-primary transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <svg className="hidden sm:block w-5 h-5 text-muted-foreground group-hover:text-primary transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
                           </svg>
                         )}

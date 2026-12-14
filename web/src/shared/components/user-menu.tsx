@@ -48,16 +48,16 @@ export function UserMenu({ user, triggerClassName }: UserMenuProps) {
       return
     }
 
-    const handlePointerDown = (event: MouseEvent) => {
+    const handlePointerDown = (event: PointerEvent) => {
       if (!rootRef.current?.contains(event.target as Node)) {
         setIsHovered(false)
         setIsClickOpen(false)
       }
     }
 
-    document.addEventListener('mousedown', handlePointerDown)
+    document.addEventListener('pointerdown', handlePointerDown)
     return () => {
-      document.removeEventListener('mousedown', handlePointerDown)
+      document.removeEventListener('pointerdown', handlePointerDown)
     }
   }, [open])
 
@@ -86,12 +86,18 @@ export function UserMenu({ user, triggerClassName }: UserMenuProps) {
     setIsClickOpen(false)
   }
 
-  const handleMouseEnter = () => {
+  const handlePointerEnter = (event: React.PointerEvent<HTMLDivElement>) => {
+    if (event.pointerType !== 'mouse') {
+      return
+    }
     clearCloseTimer()
     setIsHovered(true)
   }
 
-  const handleMouseLeave = () => {
+  const handlePointerLeave = (event: React.PointerEvent<HTMLDivElement>) => {
+    if (event.pointerType !== 'mouse') {
+      return
+    }
     clearCloseTimer()
     closeTimerRef.current = window.setTimeout(() => {
       setIsHovered(false)
@@ -100,14 +106,14 @@ export function UserMenu({ user, triggerClassName }: UserMenuProps) {
   }
 
   const menuItemClassName =
-    'block w-full rounded-sm px-2 py-1.5 text-sm transition-colors hover:bg-accent hover:text-accent-foreground'
+    'block w-full rounded-sm px-2 py-2 text-sm transition-colors hover:bg-accent hover:text-accent-foreground'
 
   return (
     <div
       ref={rootRef}
       className="relative"
-      onMouseEnter={handleMouseEnter}
-      onMouseLeave={handleMouseLeave}
+      onPointerEnter={handlePointerEnter}
+      onPointerLeave={handlePointerLeave}
     >
       <button
         type="button"
@@ -135,12 +141,12 @@ export function UserMenu({ user, triggerClassName }: UserMenuProps) {
       {open ? (
         <div
           className="absolute right-0 top-full z-50 w-48 pt-2"
-          onMouseEnter={handleMouseEnter}
-          onMouseLeave={handleMouseLeave}
+          onPointerEnter={handlePointerEnter}
+          onPointerLeave={handlePointerLeave}
         >
           <div
             role="menu"
-            className="overflow-hidden rounded-md border bg-popover p-1 text-popover-foreground shadow-md"
+            className="max-h-[calc(100dvh-5rem)] overflow-y-auto rounded-md border bg-popover p-1 text-popover-foreground shadow-md"
           >
             <Link to="/dashboard/skills" className={menuItemClassName} onClick={closeMenu}>
               {t('user.menu.mySkills')}

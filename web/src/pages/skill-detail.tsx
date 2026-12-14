@@ -806,7 +806,7 @@ export function SkillDetailPage() {
             <ArrowLeft className="h-4 w-4" />
             {t('skillDetail.back')}
           </Button>
-          <div className="flex items-center gap-3 mb-1">
+          <div className="flex flex-wrap items-center gap-2 sm:gap-3 mb-1">
             <NamespaceBadge type="GLOBAL" name={namespace} />
             {skill.status && (
               <span className={cn(
@@ -845,7 +845,7 @@ export function SkillDetailPage() {
               </span>
             )}
           </div>
-          <h1 className="text-balance break-words text-4xl font-bold font-heading text-foreground [overflow-wrap:anywhere]">{skill.displayName}</h1>
+          <h1 className="text-balance break-words text-2xl sm:text-4xl font-bold font-heading text-foreground [overflow-wrap:anywhere]">{skill.displayName}</h1>
           {skill.ownerDisplayName && (
             <div className="flex min-w-0">
               <div className="inline-flex max-w-full items-center gap-2 rounded-full border border-border/60 bg-background/85 px-3 py-1.5 text-sm text-muted-foreground shadow-sm backdrop-blur-sm">
@@ -909,7 +909,7 @@ export function SkillDetailPage() {
 
           <TabsContent value="readme" className="mt-6">
             {readme ? (
-              <Card className="p-8 space-y-4">
+              <Card className="p-4 sm:p-8 space-y-4">
                 {documentationPath ? (
                   <div className="text-xs uppercase tracking-[0.2em] text-muted-foreground">
                     {t('skillDetail.documentationSource', { path: documentationPath })}
@@ -948,12 +948,12 @@ export function SkillDetailPage() {
                 </div>
               </Card>
             ) : readmeError ? (
-              <Card className="p-8 text-center">
+              <Card className="p-4 sm:p-8 text-center">
                 <div className="text-base font-semibold text-foreground">{t('skillDetail.documentationUnavailableTitle')}</div>
                 <p className="mt-2 text-sm text-muted-foreground">{t('skillDetail.documentationUnavailable')}</p>
               </Card>
             ) : (
-              <Card className="p-8 space-y-4">
+              <Card className="p-4 sm:p-8 space-y-4">
                 <div>
                   <div className="text-base font-semibold text-foreground">{t('skillDetail.noDocumentationTitle')}</div>
                   <p className="mt-2 text-sm text-muted-foreground">{t('skillDetail.noDocumentationDescription')}</p>
@@ -977,19 +977,19 @@ export function SkillDetailPage() {
             {files && files.length > 0 ? (
               <FileTree files={files} onFileClick={handleFileClick} />
             ) : (
-              <Card className="p-8 text-muted-foreground text-center">
+              <Card className="p-4 sm:p-8 text-muted-foreground text-center">
                 {t('skillDetail.noFiles')}
               </Card>
             )}
           </TabsContent>
 
           <TabsContent value="versions" className="mt-6">
-            <Card className="p-6">
+            <Card className="p-4 sm:p-6">
               {versions && versions.length > 0 ? (
                 <div className="space-y-0 divide-y divide-border/40">
                   {versions.map((version) => (
                     <div key={version.id} className="py-5 first:pt-0 last:pb-0">
-                      <div className="flex items-start justify-between gap-4 mb-2">
+                      <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between mb-2">
                         <span className="font-semibold font-heading text-foreground flex items-center gap-2 flex-wrap min-w-0">
                           <span className="px-2.5 py-0.5 rounded-full bg-primary/10 text-primary text-sm font-mono">
                             v{version.version}
@@ -1007,7 +1007,7 @@ export function SkillDetailPage() {
                             </span>
                           )}
                         </span>
-                        <div className="flex items-center gap-3 flex-shrink-0">
+                        <div className="flex flex-wrap items-center gap-2 sm:gap-3">
                           <span className="text-sm text-muted-foreground">
                             {formatLocalDateTime(version.publishedAt, i18n.language)}
                           </span>
@@ -1709,16 +1709,16 @@ export function SkillDetailPage() {
 
             <div className="space-y-2">
               <div className="text-sm font-semibold text-foreground">{t('skillDetail.fileChanges')}</div>
-              <div className="grid grid-cols-3 gap-3 text-sm">
-                <div className="rounded-lg border border-border/60 p-3">
+              <div className="grid grid-cols-3 gap-2 sm:gap-3 text-xs sm:text-sm">
+                <div className="rounded-lg border border-border/60 p-2.5 sm:p-3">
                   <div className="text-muted-foreground">{t('skillDetail.filesAdded')}</div>
                   <div className="mt-1 font-semibold text-foreground">{fileDiffSummary.added.length}</div>
                 </div>
-                <div className="rounded-lg border border-border/60 p-3">
+                <div className="rounded-lg border border-border/60 p-2.5 sm:p-3">
                   <div className="text-muted-foreground">{t('skillDetail.filesRemoved')}</div>
                   <div className="mt-1 font-semibold text-foreground">{fileDiffSummary.removed.length}</div>
                 </div>
-                <div className="rounded-lg border border-border/60 p-3">
+                <div className="rounded-lg border border-border/60 p-2.5 sm:p-3">
                   <div className="text-muted-foreground">{t('skillDetail.filesChanged')}</div>
                   <div className="mt-1 font-semibold text-foreground">{fileDiffSummary.changed.length}</div>
                 </div>
