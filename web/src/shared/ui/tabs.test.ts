@@ -57,4 +57,14 @@ describe('Tabs components', () => {
     expect(html).toContain('aria-selected="false"')
     expect(html).toContain('role="tabpanel"')
   })
+
+  it('lets consumers override list spacing and baseline without leftover responsive variants', () => {
+    const html = renderToStaticMarkup(
+      createElement(TabsList, { className: 'gap-2 shadow-none', children: 'x' }),
+    )
+
+    expect(html).toContain('gap-2')
+    expect(html).not.toMatch(/sm:gap-/)
+    expect(html).not.toContain('inset_0_-1px')
+  })
 })

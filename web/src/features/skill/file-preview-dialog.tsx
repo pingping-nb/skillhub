@@ -77,7 +77,7 @@ export function FilePreviewDialog({
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       {/* Hide the default close button; override base width to fill most of the viewport */}
-      <DialogContent className="w-[min(calc(100vw-1rem),72rem)] max-h-[90dvh] p-0 gap-0 flex flex-col [&>button]:hidden">
+      <DialogContent className="w-[min(calc(100vw-1rem),72rem)] max-h-[90dvh] p-0 sm:p-0 gap-0 flex flex-col [&>button]:hidden">
         {/* Header: file name, type badge, and action buttons (including close) */}
         <div className="flex items-center justify-between px-3 sm:px-5 py-3 border-b border-border/40 bg-muted/30 flex-shrink-0">
           <div className="flex items-center gap-3 min-w-0 flex-1">

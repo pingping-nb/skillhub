@@ -249,7 +249,7 @@ export function SkillVersionComparePage() {
                 <div className="text-sm text-muted-foreground">{t('skillCompare.truncatedFile')}</div>
               ) : (
                 <div className="overflow-x-auto rounded-md border border-border/40 font-mono text-xs sm:text-sm">
-                  <div className="min-w-max">
+                  <div className="w-max min-w-full">
                   {file.hunks.flatMap((hunk) => hunk.lines).map((line, index) => (
                     <div
                       key={`${file.path}-${index}`}

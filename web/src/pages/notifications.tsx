@@ -97,13 +97,14 @@ export function NotificationsPage() {
       />
 
       {/* Category tabs */}
-      <div className="flex gap-1 overflow-x-auto border-b">
+      {/* Inset-shadow baseline instead of border-b + -mb-px: overflow-x-auto would clip the active underline */}
+      <div className="flex gap-1 overflow-x-auto shadow-[inset_0_-1px_0_0_hsl(var(--border))]">
         {CATEGORIES.map((cat) => (
           <button
             key={cat}
             type="button"
             onClick={() => handleCategoryChange(cat)}
-            className={`whitespace-nowrap px-4 py-2 text-sm font-medium transition-colors border-b-2 -mb-px ${
+            className={`whitespace-nowrap px-4 py-2 text-sm font-medium transition-colors border-b-2 ${
               activeCategory === cat
                 ? 'border-primary text-primary'
                 : 'border-transparent text-muted-foreground hover:text-foreground'
