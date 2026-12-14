@@ -37,7 +37,7 @@ export function NotificationDropdown({ onClose }: Props) {
 
   return (
     <div
-      className="absolute right-0 top-10 z-50 w-80 rounded-xl border bg-popover text-popover-foreground shadow-lg"
+      className="fixed left-3 right-3 top-14 z-50 sm:absolute sm:left-auto sm:right-0 sm:top-10 sm:w-80 rounded-xl border bg-popover text-popover-foreground shadow-lg"
       style={{ borderColor: 'hsl(var(--border))' }}
     >
       {/* Header */}

@@ -164,7 +164,7 @@ export function NamespaceMembersPage() {
           </Card>
         ) : null}
 
-        <div className="flex items-center justify-end gap-2">
+        <div className="flex flex-wrap items-center justify-end gap-2">
           {canTransferOwnership ? (
             <TransferOwnershipDialog namespace={namespace} members={members}>
               <Button variant="outline">{t('members.transferOwnership')}</Button>

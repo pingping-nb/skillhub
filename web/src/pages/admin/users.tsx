@@ -151,7 +151,7 @@ export function AdminUsersPage() {
   return (
     <div className="space-y-8 animate-fade-up">
       <div>
-        <h1 className="text-4xl font-bold font-heading mb-2">{t('adminUsers.title')}</h1>
+        <h1 className="text-2xl sm:text-4xl font-bold font-heading mb-2">{t('adminUsers.title')}</h1>
         <p className="text-muted-foreground text-lg">{t('adminUsers.subtitle')}</p>
       </div>
 
@@ -159,14 +159,14 @@ export function AdminUsersPage() {
         <div className="grid gap-4 md:grid-cols-[minmax(0,1.6fr)_220px]">
           <div className="space-y-2">
             <Label htmlFor="admin-user-search">{t('adminUsers.searchLabel')}</Label>
-            <div className="flex gap-2">
+            <div className="flex flex-wrap sm:flex-nowrap gap-2">
               <Input
                 id="admin-user-search"
                 placeholder={t('adminUsers.searchPlaceholder')}
                 value={searchInput}
                 onChange={(e) => setSearchInput(e.target.value)}
                 onKeyDown={handleSearchKeyDown}
-                className="flex-1"
+                className="min-w-[12rem] flex-1"
               />
               <Button type="button" onClick={applySearch}>
                 {t('adminUsers.searchAction')}

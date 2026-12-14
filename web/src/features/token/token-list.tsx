@@ -175,7 +175,7 @@ export function TokenList() {
   if (isError) {
     return (
       <div className="space-y-4">
-        <div className="flex items-center justify-between">
+        <div className="flex flex-wrap items-center justify-between gap-3">
           <h2 className="text-xl font-semibold">{t('token.title')}</h2>
           <CreateTokenDialog existingNames={[]}>
             <Button>{t('token.createNew')}</Button>
@@ -190,7 +190,7 @@ export function TokenList() {
 
   return (
     <div className="space-y-4">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <h2 className="text-xl font-semibold">{t('token.title')}</h2>
         <CreateTokenDialog existingNames={tokens.map((token) => token.name)}>
           <Button>{t('token.createNew')}</Button>

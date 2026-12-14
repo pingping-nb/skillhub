@@ -465,6 +465,7 @@
   },
   "dashboard": {
     "title": "Tableau de bord",
+    "dashboardMenu": "Menu du tableau de bord",
     "subtitle": "Consultez votre compte, vos compétences et vos identifiants d'accès au même endroit",
     "backToDashboard": "Retour au tableau de bord",
     "userInfo": "Informations du compte",

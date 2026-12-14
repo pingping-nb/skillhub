@@ -1,12 +1,14 @@
+import { useEffect, useState } from 'react'
 import { Link } from '@tanstack/react-router'
 import { useTranslation } from 'react-i18next'
 import { useAuth } from '@/features/auth/use-auth'
 import { canViewGovernanceCenter } from '@/shared/lib/governance-access'
+import { cn } from '@/shared/lib/utils'
 import { APP_SHELL_PAGE_CLASS_NAME } from '@/app/page-shell-style'
 import { DashboardPageHeader } from '@/shared/components/dashboard-page-header'
 import {
   Star, Heart, Package, Boxes, Key, Shield, Flag, Globe,
-  UserCog, Lock, Bell, Clock, ChevronRight,
+  UserCog, Lock, Bell, Clock, ChevronDown, ChevronRight,
 } from 'lucide-react'
 
 /**
@@ -160,60 +162,96 @@ export function DashboardSidebar({
   t: ReturnType<typeof useTranslation>['t']
   pathname: string
 }) {
+  const [mobileOpen, setMobileOpen] = useState(false)
+
+  useEffect(() => {
+    setMobileOpen(false)
+  }, [pathname])
+
+  const activeItem = groups
+    .flatMap((group) => group.items)
+    .find((item) => pathname === item.to || pathname.startsWith(item.to))
+  const ActiveIcon = activeItem?.icon
+
   return (
     <aside className="w-full lg:w-56 flex-shrink-0">
       <div className="lg:sticky lg:top-[68px]">
-      {/* User summary */}
-      <div className="flex items-center gap-3 px-3 py-2 mb-4">
-        {user?.avatarUrl ? (
-          <img src={user.avatarUrl} alt={user.displayName} className="h-8 w-8 rounded-full border border-border/60" />
-        ) : (
-          <div className="h-8 w-8 rounded-full bg-secondary flex items-center justify-center text-xs font-semibold" style={{ color: 'hsl(var(--foreground))' }}>
-            {user?.displayName?.charAt(0) ?? '?'}
-          </div>
-        )}
-        <div className="min-w-0">
-          <div className="text-sm font-semibold truncate" style={{ color: 'hsl(var(--foreground))' }}>
-            {user?.displayName}
-          </div>
-          <div className="text-xs truncate" style={{ color: 'hsl(var(--muted-foreground))' }}>
-            {user?.email}
-          </div>
-          <div className="text-xs truncate" style={{ color: 'hsl(var(--muted-foreground))' }}>
-            {t('dashboard.userId')}: {user?.userId}
-          </div>
-        </div>
-      </div>
+        <button
+          type="button"
+          className="lg:hidden flex w-full items-center justify-between gap-2 rounded-xl border border-border/60 bg-card px-4 py-3 text-sm font-medium text-foreground shadow-sm transition-colors hover:bg-accent/50"
+          aria-expanded={mobileOpen}
+          onClick={() => setMobileOpen((prev) => !prev)}
+        >
+          <span className="flex min-w-0 items-center gap-2.5">
+            {ActiveIcon ? <ActiveIcon className="h-4 w-4 flex-shrink-0" /> : null}
+            <span className="truncate">{activeItem ? t(activeItem.label) : t('dashboard.dashboardMenu')}</span>
+          </span>
+          <ChevronDown
+            className={cn('h-4 w-4 flex-shrink-0 text-muted-foreground transition-transform duration-150', mobileOpen && 'rotate-180')}
+          />
+        </button>
 
-      {/* Nav groups */}
-      {groups.map((group) => (
-        <div key={group.label ?? 'top'} className="mb-4">
-          {group.label && (
-            <div className="px-3 py-1.5 text-[11px] font-semibold uppercase tracking-wider" style={{ color: 'hsl(var(--muted-foreground))' }}>
-              {t(group.label)}
-            </div>
+        <div
+          className={cn(
+            'lg:block',
+            mobileOpen
+              ? 'mt-3 block rounded-xl border border-border/60 bg-card p-3 shadow-sm lg:mt-0 lg:border-0 lg:bg-transparent lg:p-0 lg:shadow-none'
+              : 'hidden',
           )}
-          <nav className="space-y-0.5">
-            {group.items.map((item) => {
-              const Icon = item.icon
-              const isActive = pathname === item.to || pathname.startsWith(item.to)
-              return (
-                <Link
-                  key={item.key}
-                  to={item.to}
-                  className={`flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm font-medium transition-colors duration-150 ${
-                    isActive ? 'bg-accent' : 'hover:bg-accent'
-                  }`}
-                  style={{ color: isActive ? 'hsl(var(--foreground))' : 'hsl(var(--text-secondary))' }}
-                >
-                  <Icon className="w-4 h-4 flex-shrink-0" />
-                  <span>{t(item.label)}</span>
-                </Link>
-              )
-            })}
-          </nav>
+        >
+          {/* User summary */}
+          <div className="flex items-center gap-3 px-3 py-2 mb-4">
+            {user?.avatarUrl ? (
+              <img src={user.avatarUrl} alt={user.displayName} className="h-8 w-8 rounded-full border border-border/60" />
+            ) : (
+              <div className="h-8 w-8 rounded-full bg-secondary flex items-center justify-center text-xs font-semibold" style={{ color: 'hsl(var(--foreground))' }}>
+                {user?.displayName?.charAt(0) ?? '?'}
+              </div>
+            )}
+            <div className="min-w-0">
+              <div className="text-sm font-semibold truncate" style={{ color: 'hsl(var(--foreground))' }}>
+                {user?.displayName}
+              </div>
+              <div className="text-xs truncate" style={{ color: 'hsl(var(--muted-foreground))' }}>
+                {user?.email}
+              </div>
+              <div className="text-xs truncate" style={{ color: 'hsl(var(--muted-foreground))' }}>
+                {t('dashboard.userId')}: {user?.userId}
+              </div>
+            </div>
+          </div>
+
+          {/* Nav groups */}
+          {groups.map((group) => (
+            <div key={group.label ?? 'top'} className="mb-4 last:mb-0 lg:last:mb-4">
+              {group.label && (
+                <div className="px-3 py-1.5 text-[11px] font-semibold uppercase tracking-wider" style={{ color: 'hsl(var(--muted-foreground))' }}>
+                  {t(group.label)}
+                </div>
+              )}
+              <nav className="space-y-0.5">
+                {group.items.map((item) => {
+                  const Icon = item.icon
+                  const isActive = pathname === item.to || pathname.startsWith(item.to)
+                  return (
+                    <Link
+                      key={item.key}
+                      to={item.to}
+                      onClick={() => setMobileOpen(false)}
+                      className={`flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm font-medium transition-colors duration-150 ${
+                        isActive ? 'bg-accent' : 'hover:bg-accent'
+                      }`}
+                      style={{ color: isActive ? 'hsl(var(--foreground))' : 'hsl(var(--text-secondary))' }}
+                    >
+                      <Icon className="w-4 h-4 flex-shrink-0" />
+                      <span>{t(item.label)}</span>
+                    </Link>
+                  )
+                })}
+              </nav>
+            </div>
+          ))}
         </div>
-      ))}
       </div>
     </aside>
   )

@@ -41,14 +41,18 @@ interface TabsListProps {
 }
 
 export function TabsList({ children, className }: TabsListProps) {
+  // The baseline is an inset shadow rather than border-b: with overflow-x-auto the list clips
+  // to its padding box, so an active trigger pulled over a border (-mb-px) would be cut off and
+  // add a 1px vertical scroll. Triggers paint over the inset shadow instead.
+  // Keep base spacing non-responsive so consumer overrides (e.g. gap-2) are not undone by a
+  // leftover sm: variant after tailwind-merge.
   return (
     <div
       role="tablist"
       className={cn(
-        'inline-flex items-center gap-6 border-b text-sm',
+        'inline-flex max-w-full items-center gap-6 overflow-x-auto text-sm shadow-[inset_0_-1px_0_0_hsl(var(--border))]',
         className
       )}
-      style={{ borderColor: 'hsl(var(--border))' }}
     >
       {children}
     </div>
@@ -75,7 +79,7 @@ export function TabsTrigger({ value, children, className }: TabsTriggerProps) {
       onClick={() => context.setValue(value)}
       data-state={isActive ? 'active' : 'inactive'}
       className={cn(
-        'inline-flex -mb-px items-center justify-center whitespace-nowrap py-3 text-sm font-medium transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50',
+        'inline-flex items-center justify-center whitespace-nowrap py-3 text-sm font-medium transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50',
         isActive
           ? 'border-b-2 border-primary text-primary'
           : 'text-muted-foreground hover:text-foreground/80',

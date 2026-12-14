@@ -396,7 +396,7 @@ describe('SkillDetailPage', () => {
 
     const html = renderToStaticMarkup(<SkillDetailPage />)
 
-    expect(html).toContain('text-balance break-words text-4xl')
+    expect(html).toContain('text-balance break-words text-2xl sm:text-4xl')
     expect(html).toContain('[overflow-wrap:anywhere]')
   })
 

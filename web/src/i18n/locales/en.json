@@ -441,6 +441,7 @@
   },
   "dashboard": {
     "title": "Dashboard",
+    "dashboardMenu": "Dashboard menu",
     "subtitle": "Manage your skills, account, and preferences",
     "overview": "Overview",
     "backToDashboard": "Back to Dashboard",

@@ -86,7 +86,7 @@ function HeroBrowserMockup({ onSearch }: { onSearch: (query: string) => void }) 
           </span>
         </div>
 
-        <div className="flex min-h-[360px] flex-col p-5">
+        <div className="flex min-h-[300px] sm:min-h-[360px] flex-col p-3.5 sm:p-5">
           <div className="mb-4 flex items-center gap-2 rounded-lg border border-border/70 bg-secondary/70 px-3 py-2 transition-colors focus-within:border-ring focus-within:bg-background">
             <SearchIcon className="h-4 w-4 flex-shrink-0 text-muted-foreground" strokeWidth={1.5} />
             <input
@@ -155,7 +155,7 @@ function EnterpriseSection() {
   const { t } = useTranslation()
 
   return (
-    <section className="w-full bg-background px-6 py-16 md:py-20">
+    <section className="w-full bg-background px-4 sm:px-6 py-16 md:py-20">
       <div className="mx-auto max-w-6xl">
         <div className="text-center mb-12">
           <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">Enterprise</p>
@@ -335,7 +335,7 @@ export function LandingPage() {
 
   return (
     <>
-      <main ref={heroView.ref} className={`relative z-10 w-full overflow-hidden px-6 py-16 scroll-fade-up${heroView.inView ? ' in-view' : ''} md:py-20`}>
+      <main ref={heroView.ref} className={`relative z-10 w-full overflow-hidden px-4 sm:px-6 py-16 scroll-fade-up${heroView.inView ? ' in-view' : ''} md:py-20`}>
         <div className="absolute inset-0 -z-10">
           <div className="absolute left-1/2 top-0 h-[400px] w-[900px] -translate-x-1/2 rounded-full bg-secondary blur-3xl" />
         </div>
@@ -346,7 +346,7 @@ export function LandingPage() {
               {t('landing.experience.heroBadge')}
             </div>
 
-            <h1 className="mb-5 max-w-2xl text-4xl font-medium leading-[1.12] tracking-tight text-foreground md:text-5xl">
+            <h1 className="mb-5 max-w-2xl text-3xl sm:text-4xl font-medium leading-[1.12] tracking-tight text-foreground md:text-5xl">
               {t('landing.experience.heroTitle')}
             </h1>
 
@@ -381,9 +381,9 @@ export function LandingPage() {
         </div>
       </main>
 
-      <div className="mx-auto max-w-6xl px-6"><div className="h-px bg-border/70" /></div>
+      <div className="mx-auto max-w-6xl px-4 sm:px-6"><div className="h-px bg-border/70" /></div>
 
-      <section ref={featuresView.ref} className={`relative z-10 w-full bg-background px-6 py-16 scroll-fade-up${featuresView.inView ? ' in-view' : ''} md:py-20`}>
+      <section ref={featuresView.ref} className={`relative z-10 w-full bg-background px-4 sm:px-6 py-16 scroll-fade-up${featuresView.inView ? ' in-view' : ''} md:py-20`}>
         <div className="mx-auto max-w-6xl">
           <div className="mb-12 max-w-3xl">
             <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">{t('landing.experience.capabilities.eyebrow')}</p>
@@ -413,7 +413,7 @@ export function LandingPage() {
         <LandingQuickStartSection />
       </div>
 
-      <section ref={popularView.ref} className={`relative z-10 w-full bg-background px-6 py-16 scroll-fade-up${popularView.inView ? ' in-view' : ''} md:py-20`}>
+      <section ref={popularView.ref} className={`relative z-10 w-full bg-background px-4 sm:px-6 py-16 scroll-fade-up${popularView.inView ? ' in-view' : ''} md:py-20`}>
         <div className="mx-auto max-w-6xl space-y-6">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div>
@@ -442,7 +442,7 @@ export function LandingPage() {
         </div>
       </section>
 
-      <section ref={latestView.ref} className={`relative z-10 w-full border-y border-border/70 bg-secondary/70 px-6 py-16 scroll-fade-up${latestView.inView ? ' in-view' : ''} md:py-20`}>
+      <section ref={latestView.ref} className={`relative z-10 w-full border-y border-border/70 bg-secondary/70 px-4 sm:px-6 py-16 scroll-fade-up${latestView.inView ? ' in-view' : ''} md:py-20`}>
         <div className="mx-auto max-w-6xl space-y-6">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div>
@@ -475,7 +475,7 @@ export function LandingPage() {
         <EnterpriseSection />
       </div>
 
-      <section className="relative z-10 w-full border-t border-border/70 bg-background px-6 py-16 text-center md:py-20">
+      <section className="relative z-10 w-full border-t border-border/70 bg-background px-4 sm:px-6 py-16 text-center md:py-20">
         <div className="mx-auto max-w-4xl">
           <h2 className="mb-3 text-2xl font-medium tracking-tight text-foreground md:text-3xl">{t('landing.experience.cta.title')}</h2>
           <p className="mb-8 text-muted-foreground">{t('landing.experience.cta.description')}</p>

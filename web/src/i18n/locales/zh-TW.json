@@ -465,6 +465,7 @@
   },
   "dashboard": {
     "title": "Dashboard",
+    "dashboardMenu": "控制台選單",
     "subtitle": "統一檢視賬戶資訊、技能資產與訪問憑證",
     "backToDashboard": "返回儀表板",
     "userInfo": "使用者資訊",

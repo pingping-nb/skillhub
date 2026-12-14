@@ -71,7 +71,7 @@ export function SuiteDetailPage() {
                 {t('suite.resourceTypeSuite')}
               </span>
             </div>
-            <h1 className="text-balance break-words text-4xl font-bold font-heading text-foreground [overflow-wrap:anywhere]">
+            <h1 className="text-balance break-words text-2xl sm:text-4xl font-bold font-heading text-foreground [overflow-wrap:anywhere]">
               {suite.displayName}
             </h1>
             <p className="font-mono text-sm text-muted-foreground">@{suite.namespace}/{suite.slug}</p>
@@ -100,7 +100,7 @@ export function SuiteDetailPage() {
 
             <TabsContent value="overview" className="mt-6">
               <Card className="overflow-hidden">
-                <div className="p-6 sm:p-8">
+                <div className="p-4 sm:p-8">
                   {suite.overview ? (
                     <MarkdownRenderer content={suite.overview} />
                   ) : (
@@ -111,7 +111,7 @@ export function SuiteDetailPage() {
                 </div>
 
                 {entryMember ? (
-                  <section className="border-t border-border/60 bg-secondary/30 p-6 sm:p-8">
+                  <section className="border-t border-border/60 bg-secondary/30 p-4 sm:p-8">
                     <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
                       <div className="min-w-0">
                         <h2 className="font-heading text-lg font-semibold text-foreground">

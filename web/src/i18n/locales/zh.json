@@ -441,6 +441,7 @@
   },
   "dashboard": {
     "title": "控制台",
+    "dashboardMenu": "控制台菜单",
     "subtitle": "管理你的技能、账户与偏好设置",
     "overview": "概览",
     "backToDashboard": "返回控制台",
